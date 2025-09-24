@@ -1,103 +1,144 @@
-import Image from "next/image";
+// app/linkedin/page.tsx
+"use client";
 
-export default function Home() {
+import React from "react";
+
+export const SITE_CONFIG = {
+  siteKey: "linkedin",
+  title: "LinkedIn — Hassan",
+  heroTitle: "Welcome to Hassan's LinkedIn",
+  posts: [
+    {
+      author: "Hassan",
+      text: "Excited to share my new project built with Next.js 🚀",
+      img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+      likes: 120,
+      comments: 25
+    },
+    {
+      author: "Hassan",
+      text: "Just wrote an article on modern UI design trends.",
+      img: "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=600&q=80",
+      likes: 95,
+      comments: 12
+    }
+  ]
+};
+
+const Header: React.FC = () => (
+  <header className="bg-white border-b sticky top-0 z-50">
+    <div className="flex items-center justify-between px-6 py-3">
+      <div className="flex items-center gap-2">
+        <span className="text-blue-600 text-2xl font-bold">in</span>
+        <h1 className="text-xl font-bold">LinkedIn Hassan</h1>
+      </div>
+      <input
+        type="text"
+        placeholder="Search Hassan"
+        className="px-3 py-2 border rounded-md w-1/3"
+      />
+      <div className="flex gap-6 text-xl">
+        <span>🏠</span>
+        <span>👥</span>
+        <span>💼</span>
+        <span>💬</span>
+        <span>🔔</span>
+      </div>
+    </div>
+  </header>
+);
+
+const SidebarLeft: React.FC = () => (
+  <aside className="w-64 bg-white border rounded-lg p-4">
+    <div className="text-center">
+      <img
+        src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+        alt="Hassan"
+        className="w-20 h-20 rounded-full mx-auto"
+      />
+      <h2 className="mt-3 font-bold">Hassan</h2>
+      <p className="text-sm text-gray-600">Frontend Developer</p>
+    </div>
+    <div className="mt-4 text-sm text-gray-700">
+      <p>Connections: 500+</p>
+      <p>Profile Views: 120</p>
+    </div>
+  </aside>
+);
+
+const PostBox: React.FC = () => (
+  <div className="bg-white border rounded-lg p-4 mb-6">
+    <p className="text-gray-600">Start a post, Hassan...</p>
+    <div className="flex gap-6 mt-3 text-sm text-gray-500">
+      <span>📷 Photo</span>
+      <span>🎥 Video</span>
+      <span>📄 Article</span>
+    </div>
+  </div>
+);
+
+const PostCard: React.FC<{
+  author: string;
+  text: string;
+  img: string;
+  likes: number;
+  comments: number;
+}> = ({ author, text, img, likes, comments }) => (
+  <div className="bg-white border rounded-lg p-4 mb-6">
+    <h3 className="font-bold">{author}</h3>
+    <p className="mt-2">{text}</p>
+    <img src={img} alt={author} className="w-full mt-3 rounded" />
+    <div className="flex justify-between mt-3 text-sm text-gray-600">
+      <p>{likes} likes</p>
+      <p>{comments} comments</p>
+    </div>
+  </div>
+);
+
+const Feed: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <main className="flex-1">
+    <PostBox />
+    {config.posts.map((p, i) => (
+      <PostCard key={i} {...p} />
+    ))}
+  </main>
+);
+
+const SidebarRight: React.FC = () => (
+  <aside className="w-64 bg-white border rounded-lg p-4 text-sm">
+    <h4 className="font-bold mb-3">Add to your feed</h4>
+    <div className="space-y-3">
+      <p>#HassanTech</p>
+      <p>#WebDevelopment</p>
+      <p>#UIUX</p>
+    </div>
+  </aside>
+);
+
+const Footer: React.FC = () => (
+  <footer className="bg-white border-t mt-6 text-xs text-gray-500 py-6">
+    <div className="max-w-6xl mx-auto flex flex-wrap gap-4 justify-center">
+      <a href="#">About</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Help Center</a>
+      <a href="#">Privacy & Terms</a>
+      <a href="#">Ad Choices</a>
+    </div>
+    <p className="text-center mt-3">© {new Date().getFullYear()} LinkedIn Hassan</p>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+      <div className="max-w-6xl mx-auto flex gap-6 mt-6 px-6">
+        <SidebarLeft />
+        <Feed config={config} />
+        <SidebarRight />
+      </div>
+      <Footer />
     </div>
   );
 }
